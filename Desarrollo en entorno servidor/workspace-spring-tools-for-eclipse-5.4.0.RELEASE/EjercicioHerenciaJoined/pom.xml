@@ -10,9 +10,9 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>Ejercicio3embarcacion</artifactId>
+	<artifactId>EjercicioHerenciaJoined</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>Ejercicio3embarcacion</name>
+	<name>EjercicioHerenciaJoined</name>
 	<description />
 	<url />
 	<licenses>
