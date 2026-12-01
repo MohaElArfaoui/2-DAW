@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <title>Gestión de Encuestas IES AL-Mudeyne</title>
+    <link rel="stylesheet" href="estilos/estilo.css">
+    <script defer type="text/javascript" src="js/codigo.js"></script>
+</head>
+<body>
+
+    <!-- Barra de Navegación Superior con los 4 Iconos Principales -->
+    <header class="header">
+        <div class="header-inner">
+
+            <!-- Contenedor de los 4 Iconos de Navegación -->
+            <nav aria-label="Navegación principal" class="nav-bar">
+                <!-- 1. Icono Home -->
+                <button id="nav-home" title="Volver al inicio" class="nav-btn active">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span>Home</span>
+                </button>
+
+                <!-- 2. Icono Registrar Encuesta -->
+                <button id="nav-registrar" data-idformulario="1" title="Registrar encuesta" class="nav-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    <span>Registrar</span>
+                </button>
+
+                <!-- 3. Icono Mostrar Listado -->
+                <button id="nav-listado" title="Mostrar listado" class="nav-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                    </svg>
+                    <span>Listado</span>
+                </button>
+
+                <!-- 4. Icono Mostrar Media -->
+                <button id="nav-media" title="Mostrar media de encuestas" class="nav-btn">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span>Media</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal de Vistas -->
+    <main class="main-container">
+
+        <!-- HOME (Estado Inicial) -->
+        <section id="vista-home" class="vista-seccion">
+            <div class="card home-card">
+                <div class="hero-icon">
+                    <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h1 class="home-title">Bienvenido al Panel de Encuestas IES AL-Mudeyne</h1>
+                <p class="home-subtitle">
+                    Recopila opiniones, evalúa la satisfacción del 0 al 10 y analiza.
+                </p>
+            </div>
+        </section>    
+
+        <!-- REGISTRAR ENCUESTA -->
+        <section class="vista-seccion">
+            <div class="card form-card" id="formulario-registrar">
+                <div class="section-header">
+                    <h2 class="section-title">Registrar Nueva Encuesta</h2>
+                    <p class="section-desc">Selecciona una puntuación del 0 al 10 y escribe tus observaciones.</p>
+                </div>
+                <form id="form-encuesta">
+    
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label class="form-label">
+                                Valoración general <span class="required-mark">*</span>
+                            </label>
+                            
+                        </div>
+
+                    
+                        <div id="grupo-radios" class="radio-grid" role="radiogroup" aria-label="Puntuación de 0 a 10">
+                            <label><input type="radio" name="radioEncuesta" value="0"> 0</label>
+                            <label><input type="radio" name="radioEncuesta" value="1"> 1</label>
+                            <label><input type="radio" name="radioEncuesta" value="2"> 2</label>
+                            <label><input type="radio" name="radioEncuesta" value="3"> 3</label>
+                            <label><input type="radio" name="radioEncuesta" value="4"> 4</label>
+                            <label><input type="radio" name="radioEncuesta" value="5"> 5</label>
+                            <label><input type="radio" name="radioEncuesta" value="6"> 6</label>
+                            <label><input type="radio" name="radioEncuesta" value="7"> 7</label>
+                            <label><input type="radio" name="radioEncuesta" value="8"> 8</label>
+                            <label><input type="radio" name="radioEncuesta" value="9"> 9</label>
+                            <label><input type="radio" name="radioEncuesta" value="10"> 10</label>
+                        </div>
+
+                        <div class="scale-hints">
+                            <span>0 - Muy insatisfecho</span>
+                            <span>10 - Excelente</span>
+                        </div>
+                        <p id="error-valoracion" class="error-text hidden">
+                            Por favor, selecciona una puntuación entre 0 y 10.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comentario-encuesta" class="form-label">
+                            Comentarios o sugerencias <span class="required-mark">*</span>
+                        </label>
+                        <textarea id="comentario-encuesta" rows="4" required
+                            placeholder="Escribe aquí tu opinión sobre el servicio, producto o experiencia..."
+                            class="textarea-field"></textarea>
+                        <div class="field-footer">
+                            <p id="error-comentario" class="error-text hidden" style="margin-top:0;">
+                                Por favor, escribe un comentario antes de registrar.
+                            </p>
+                            <span id="contador-caracteres" class="char-counter">0 caracteres</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-limpiar" value="btn-limpiar">
+                           Limpiar
+                        </button>
+
+                        <button type="button" class="btn btn-primary" id="btn-registrar" value="btn-registrar">
+                            Registrar
+                        </button>
+                    </div>
+                </form> 
+                
+            </div>
+        </section>
+
+
+        <!-- LISTADO DE ENCUESTAS -->
+        <section id="vista-listado" class="vista-seccion">
+            <div class="card form-card">
+                <div class="section-header">
+                    <h2 class="section-title">Listado de Encuestas</h2>
+                    <p class="section-desc">Permite ver y gestionar todas las encuestas registradas.</p>
+                </div>
+                <div class="section-content">
+                    <!-- Aquí iría el contenido del listado de encuestas -->
+                     <div class="table-responsive" id="tabla-listado">
+                      
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEDIA DE ENCUESTAS -->
+        <section id="vista-media" class="vista-seccion">
+            <div class="card form-card">
+                <div class="section-header">
+                    <h2 class="section-title">Media de Encuestas</h2>
+                    <p class="section-desc">Muestra la puntuación promedio de todas las encuestas registradas.</p>
+                </div>
+                <div class="section-content" id="media-encuestas">
+                    <!-- Aquí iría el contenido de la media de encuestas -->
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
