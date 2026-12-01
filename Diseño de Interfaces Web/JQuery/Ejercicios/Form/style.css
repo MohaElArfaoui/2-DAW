@@ -1,0 +1,22 @@
+container {
+ margin: 0 auto;
+ width: 90%;
+ max-width: 1200px;
+}
+label {
+ display: block;
+ margin: .5em 0;
+}
+input.valido {
+    border: 2px solid #2e7d32;
+    background-color: #e8f5e9;
+}
+
+input.invalido {
+    border: 2px solid #c62828;
+    background-color: #ffebee;
+}
+
+input:focus {
+    outline: none;
+}

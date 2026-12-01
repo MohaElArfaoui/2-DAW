@@ -1,0 +1,53 @@
+package com.daw.services;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.daw.controllers.dtos.BuscarPersonasDTO;
+import com.daw.controllers.dtos.PersonaDTO;
+import com.daw.datamodel.entity.Persona;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
+import jakarta.transaction.Transactional;
+
+@Service
+@Transactional
+public class ServicioPersonas {
+	
+	@PersistenceContext
+	private EntityManager em;
+	
+	public PersonaDTO crearPersona(PersonaDTO personaDTO) {
+		Persona persona = new Persona();
+		persona.setNombre(personaDTO.getNombre());
+		persona.setApellidos(personaDTO.getApellidos());
+		persona.setFechaNacimiento(personaDTO.getFechaNacimiento());
+		
+		em.persist(persona);
+		
+		personaDTO.setId(persona.getId());
+		
+		return personaDTO;
+	}
+	
+	public List<PersonaDTO> buscarPersonas(){
+		TypedQuery<Persona> query = em.createQuery("SELECT p FROM Persona p", Persona.class); 		
+		List<PersonaDTO> res = new ArrayList<PersonaDTO>();
+		List<Persona> resultados = query.getResultList(); 
+		for (Persona persona : resultados) {
+			PersonaDTO pdto = new PersonaDTO();
+			pdto.setId(persona.getId());
+			pdto.setNombre(persona.getNombre());
+			pdto.setApellidos(persona.getApellidos());
+			pdto.setFechaNacimiento(persona.getFechaNacimiento());
+			res.add(pdto);
+		}
+		return res;
+	}
+	
+
+}
