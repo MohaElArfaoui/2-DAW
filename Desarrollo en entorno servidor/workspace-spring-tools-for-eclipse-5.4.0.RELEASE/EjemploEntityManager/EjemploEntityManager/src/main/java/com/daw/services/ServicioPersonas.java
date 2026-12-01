@@ -35,7 +35,9 @@ public class ServicioPersonas {
 	}
 	
 	public List<PersonaDTO> buscarPersonas(){
-		TypedQuery<Persona> query = em.createQuery("SELECT p FROM Persona p", Persona.class); 		
+		String jpql="SELECT p FROM Persona p LEFT JOIN FETCH p.ciudad c";
+		
+		TypedQuery<Persona> query = em.createQuery(jpql, Persona.class); 		
 		List<PersonaDTO> res = new ArrayList<PersonaDTO>();
 		List<Persona> resultados = query.getResultList(); 
 		for (Persona persona : resultados) {
