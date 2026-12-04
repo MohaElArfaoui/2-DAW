@@ -1,0 +1,58 @@
+<form id="form-encuesta">
+                 <div class="form-group">
+                        <div class="label-row">
+                            <label class="form-label">
+                                Valoración general <span class="required-mark">*</span>
+                            </label>
+                            
+                  </div>
+
+                    
+                  <div id="grupo-radios" class="radio-grid" role="radiogroup" aria-label="Puntuación de 0 a 10">
+                            <label><input type="radio" name="radioEncuesta" value="0"> 0</label>
+                            <label><input type="radio" name="radioEncuesta" value="1"> 1</label>
+                            <label><input type="radio" name="radioEncuesta" value="2"> 2</label>
+                            <label><input type="radio" name="radioEncuesta" value="3"> 3</label>
+                            <label><input type="radio" name="radioEncuesta" value="4"> 4</label>
+                            <label><input type="radio" name="radioEncuesta" value="5"> 5</label>
+                            <label><input type="radio" name="radioEncuesta" value="6"> 6</label>
+                            <label><input type="radio" name="radioEncuesta" value="7"> 7</label>
+                            <label><input type="radio" name="radioEncuesta" value="8"> 8</label>
+                            <label><input type="radio" name="radioEncuesta" value="9"> 9</label>
+                            <label><input type="radio" name="radioEncuesta" value="10"> 10</label>
+                        </div>
+
+                        <div class="scale-hints">
+                            <span>0 - Muy insatisfecho</span>
+                            <span>10 - Excelente</span>
+                        </div>
+                        <p id="error-valoracion" class="error-text hidden">
+                            Por favor, selecciona una puntuación entre 0 y 10.
+                        </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comentario-encuesta" class="form-label">
+                            Comentarios o sugerencias <span class="required-mark">*</span>
+                        </label>
+                        <textarea id="comentario-encuesta" rows="4" required
+                            placeholder="Escribe aquí tu opinión sobre el servicio, producto o experiencia..."
+                            class="textarea-field"></textarea>
+                        <div class="field-footer">
+                            <p id="error-comentario" class="error-text hidden" style="margin-top:0;">
+                                Por favor, escribe un comentario antes de registrar.
+                            </p>
+                            <span id="contador-caracteres" class="char-counter">0 caracteres</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="btn-limpiar" value="btn-limpiar">
+                           Limpiar
+                        </button>
+
+                        <button type="button" class="btn btn-primary" id="btn-registrar" value="btn-registrar">
+                            Registrar
+                        </button>
+                    </div>
+</form>

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.controllers.dtos.BuscarPersonasDTO;
+import com.daw.controllers.dtos.CiudadDTO;
 import com.daw.controllers.dtos.PersonaDTO;
 import com.daw.services.ServicioPersonas;
 
@@ -28,6 +29,10 @@ public class ControladorPersonas {
 	@GetMapping("/personas")
 	public ResponseEntity<List<PersonaDTO>> buscarPersonas(){
 		return ResponseEntity.ok().body(servicio.buscarPersonas());
+	}
+	@GetMapping("/ciudades")
+	public ResponseEntity<List<CiudadDTO>> buscarTodasLasCiudades(){
+		return ResponseEntity.ok().body(servicio.buscarTodasLasCiudades());
 	}
 
 }

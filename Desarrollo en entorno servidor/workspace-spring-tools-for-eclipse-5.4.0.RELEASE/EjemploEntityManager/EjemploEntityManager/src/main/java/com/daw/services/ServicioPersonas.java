@@ -6,11 +6,14 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.daw.controllers.dtos.BuscarPersonasDTO;
+import com.daw.controllers.dtos.CiudadDTO;
 import com.daw.controllers.dtos.PersonaDTO;
+import com.daw.datamodel.entity.Ciudad;
 import com.daw.datamodel.entity.Persona;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -50,6 +53,23 @@ public class ServicioPersonas {
 		}
 		return res;
 	}
+	
+	public List<CiudadDTO> buscarTodasLasCiudades() {
+		//Consultas nativa
+	Query query=em.createNativeQuery("SELECT * FROM ciudad", Ciudad.class); //Pones el nombre de lo queestas buscando, di fuera un id se pondria Long.class
+		@SuppressWarnings("unchecked")
+		List<Ciudad> resultados = query.getResultList(); 
+		List<CiudadDTO> res = new ArrayList<CiudadDTO>();
+		for (Ciudad ciudad : resultados) {
+			CiudadDTO cdto = new CiudadDTO();
+			cdto.setId(ciudad.getId());
+			cdto.setNombre(ciudad.getNombre());
+			cdto.setCodigo(ciudad.getCodigo());
+			res.add(cdto);
+		}
+		return res;
+	}
+	
 	
 
 }

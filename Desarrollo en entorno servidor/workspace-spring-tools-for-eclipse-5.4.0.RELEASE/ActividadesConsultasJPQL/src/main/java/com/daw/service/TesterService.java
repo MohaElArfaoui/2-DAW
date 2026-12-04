@@ -1,5 +1,6 @@
 package com.daw.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,8 +37,8 @@ public class TesterService {
 		return trepositorio.findAllPersonasByCiudad(ciudadKey);
 	}
 
-	public List<Persona> findAllPersonasByFechaNacimiento() {
-		return trepositorio.findAllPersonasByFechaNacimiento();
+	public List<Persona> findAllPersonasByFechaNacimiento(LocalDate desde, LocalDate hasta) {
+		return trepositorio.findAllPersonasByFechaNacimiento(desde, hasta);
 	}
 	
 	public List<Persona> findAllPersonasConOperador() {

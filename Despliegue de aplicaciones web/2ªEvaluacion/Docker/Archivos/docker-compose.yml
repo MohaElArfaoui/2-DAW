@@ -1,0 +1,16 @@
+services:
+  servidor:
+    image: nginx
+    ports:
+      - "8080:80"
+    networks:
+      - mi-red-compose
+
+  cliente:
+    image: alpine
+    command: ping servidor
+    networks:
+      - mi-red-compose
+
+networks:
+  mi-red-compose:
