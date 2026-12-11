@@ -2,8 +2,8 @@ document.getElementById("nav-registrar").addEventListener("click", mostrarRegist
 document.getElementById("nav-listado").addEventListener("click", mostrarListado);
 document.getElementById("nav-media").addEventListener("click", mostrarMedia);
 document.getElementById("nav-home").addEventListener("click", mostrarHome);
-document.getElementById("btn-registrar").addEventListener("click", registrarEncuesta)
-document.getElementById("btn-limpiar").addEventListener("click", limpiarRegistrar);
+//document.getElementById("btn-registrar").addEventListener("click", registrarEncuesta)
+//document.getElementById("btn-limpiar").addEventListener("click", limpiarRegistrar);
 document.getElementById("tabla-listado").addEventListener("click", accionEncuesta);
 
 
@@ -28,7 +28,38 @@ function mostrarHome(){
 function mostrarRegistrar(){
     ocultar();
     document.getElementById("formulario-registrar").style.display="block";
+    cargarFormulario();
+}
 
+function cargarFormulario(){
+    if (document.getElementById("form-encuesta")) return;
+
+    const id = document.getElementById("nav-registrar").dataset.idformulario;
+
+    fetch("http://localhost:9999/buscarHtmlPorId?id=" + id, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" }
+    })
+    .then(respuesta => {
+        if (respuesta.ok) {
+            return respuesta.json();
+        }
+        throw new Error(respuesta.status);
+    })
+    .then(html => {
+        document.getElementById("formulario-registrar").innerHTML += html.contenido;
+
+        document.getElementById("btn-registrar").addEventListener("click", function(){
+            registrarEncuesta();
+        });
+        document.getElementById("btn-limpiar").addEventListener("click", function(){
+            limpiarRegistrar();
+        });
+    })
+    .catch(error => {
+        console.log(error);
+        alert("No se ha podido cargar el formulario");
+    });
 }
 
 function mostrarInicio(){
@@ -173,6 +204,7 @@ function registrarEncuesta(){
     .then(respuesta => {
         if (respuesta === "Ok") {
            alert("Encuesta guardada");
+           document.getElementById("form-encuesta").reset();
 
         } else {
             alert("No se ha podido registrar la encuesta");
@@ -217,7 +249,11 @@ function calcularMedia(){
             console.log(encuesta.valoracion)
             contador++;
         }
-            media=(totalValoracion/contador).toFixed(1);
+            if (contador > 0) {
+                media=(totalValoracion/contador).toFixed(1);
+            } else {
+                media=(0).toFixed(1);
+            }
             console.log("Media: " +media)
             formatoMedia.innerHTML=media;
             capaMedia.appendChild(formatoMedia);
