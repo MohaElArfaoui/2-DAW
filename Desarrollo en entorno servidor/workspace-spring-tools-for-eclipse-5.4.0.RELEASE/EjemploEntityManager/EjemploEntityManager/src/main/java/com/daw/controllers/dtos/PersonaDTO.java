@@ -11,6 +11,28 @@ public class PersonaDTO {
 	private String apellidos;
 	
 	private LocalDate fechaNacimiento;
+	
+	private String direccion;
+	
+	private Long idCiudad;
+	
+	
+
+	public Long getIdCiudad() {
+		return idCiudad;
+	}
+
+	public void setIdCiudad(Long idCiudad) {
+		this.idCiudad = idCiudad;
+	}
+
+	public String getDireccion() {
+		return direccion;
+	}
+
+	public void setDireccion(String direccion) {
+		this.direccion = direccion;
+	}
 
 	public Long getId() {
 		return id;

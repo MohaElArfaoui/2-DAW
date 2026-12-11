@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Sprint Review 6</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <script src="bootstrap/js/bootstrap.min.js"></script>
+    <script defer type="text/javascript" src="js/codigo.js"></script>
+    <link rel="stylesheet" href="estilos/estilo.css">
+</head>
+
+<body>
+
+  <div id="cuerpo"></div>
+  
+  <!--Formulario login app-->
+  <form id="formLoginUsuario" name="formLoginUsuario">
+      <div class="col-6 border" style="margin:20px auto 20px; padding: 20px;">
+        <h2 style="text-align: center;">Inicio de Sesión</h2>
+        <div class="form-group row" style="padding-top: 15px;">
+          <label for="usuarioLogin" class="col-4 col-form-label">Usuario</label> 
+          <div class="col-8">
+            <input id="usuarioLogin" name="usuarioLogin" type="text" class="form-control">
+          </div>
+        </div>
+
+        <div class="form-group row" style="padding-top: 15px;">
+          <label for="contrasenaLogin" class="col-4 col-form-label">Contraseña</label> 
+          <div class="col-8">
+            <input id="contrasenaLogin" name="contrasenaLogin" type="password" class="form-control">
+          </div>
+        </div>
+        <div class="form-group row" style="padding-top: 15px;">
+          <div class="col-4">
+            <button name="btnLoginUsuario" id="btnLoginUsuario" type="button" class="btn btn-primary">iniciar Sesión</button>
+          </div>
+          <div class="col-4">
+            <a id="guardarCredenciales" href="#">Guardar Credenciales</a>
+          </div>
+          <div class="col-4">
+            <a id="limpiarCredenciales" href="#">Limpiar Credenciales</a>
+          </div>
+        </div>
+      </div>
+  </form>
+
+      
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+- hosts: webserver
+  remote_user: usuario
+  become: yes
+
+  tasks:
+    - name: Install last version of NGINX
+      apt:
+        name: nginx
+        state: latest
+        update_cache: yes
+
+    - name: Start/Enable
+      service:
+        name: nginx
+        state: started
+        enabled: yes
