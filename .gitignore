@@ -11,3 +11,5 @@ dist/
 ~$*
 ~$*
 .~lock.*#
+node_modules/
+.angular/

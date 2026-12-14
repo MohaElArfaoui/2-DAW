@@ -1,17 +1,22 @@
 package com.daw.service;
 
-import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.daw.controller.dto.CiudadDTO;
+import com.daw.controller.dto.CrearPersonaDTO;
 import com.daw.model.Ciudad;
 import com.daw.model.Hobby;
 import com.daw.model.Persona;
 import com.daw.repository.TesterRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
+@Transactional
 public class TesterService {
 	
 	@Autowired 
@@ -37,8 +42,8 @@ public class TesterService {
 		return trepositorio.findAllPersonasByCiudad(ciudadKey);
 	}
 
-	public List<Persona> findAllPersonasByFechaNacimiento(LocalDate desde, LocalDate hasta) {
-		return trepositorio.findAllPersonasByFechaNacimiento(desde, hasta);
+	public List<Persona> findAllPersonasByFechaNacimiento(Date fechaDesde, Date fechaHasta) {
+		return trepositorio.findAllPersonasByFechaNacimiento(fechaDesde, fechaHasta);
 	}
 	
 	public List<Persona> findAllPersonasConOperador() {
@@ -49,8 +54,8 @@ public class TesterService {
 		return trepositorio.findAllPersonasSinHobbies();
 	}
 	
-	public List<Persona> findAllPersonasHobbyFutbol() {
-		return trepositorio.findAllPersonasHobbyFutbol();
+	public List<Persona> findAllPersonasHobbyFutbol(String futbol) {
+		return trepositorio.findAllPersonasHobbyFutbol(futbol);
 	}
 
 	public List<Hobby> findAllHobbies() {
@@ -60,5 +65,36 @@ public class TesterService {
 	public Hobby findHobbyMasHabitual() {
 		return trepositorio.findHobbyMasHabitual();
 	}
+
+	public List<Persona> findPersonasEnCadizOCordoba() {
+		return trepositorio.findPersonasEnCadizOCordoba();
+	}
+
+	public Persona findPersonasConMasEdad() {
+		return trepositorio.findPersonasConMasEdad();
+	}
+
+	public Persona findPersonasDeSevillaConDosDirecciones() {
+		return trepositorio.findPersonasDeSevillaConDosDirecciones();
+	}
+
+	public List<Ciudad> findCiudadesHabitadas() {
+		return trepositorio.findCiudadesHabitadas();
+	}
+
+	public Ciudad crearCiudad(CiudadDTO ciudadDTO) {
+		return trepositorio.crearCiudad(ciudadDTO);
+	}
+
+	public Ciudad modificarCiudad(String codigo, CiudadDTO ciudadDTO) {
+		return trepositorio.modificarCiudad(codigo, ciudadDTO);
+	}
+
+	public void eliminarCiudad(Long idCiudad) {
+		trepositorio.eliminarCiudad(idCiudad);
+	}
 	
+	public Persona crearPersonaDTO(CrearPersonaDTO crearPersonaDTO) {
+		return trepositorio.crearPersona(crearPersonaDTO);
+	}
 }

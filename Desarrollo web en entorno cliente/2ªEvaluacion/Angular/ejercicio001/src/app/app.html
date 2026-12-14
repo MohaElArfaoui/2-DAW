@@ -1,0 +1,89 @@
+<!-- ===== EJERCICIO 4: Interpolación =====
+Interpolación = {{ }}: muestra en la página el valor de una propiedad o el resultado de un método de la clase App
+
+<div>
+  · Propiedad de texto: se muestra tal cual
+  <p>Nombre del Empleado: {{ nombre }}</p>
+
+  · Propiedad numérica
+  <p>Edad: {{ edad }}</p>
+
+  · Dentro de {{ }} se pueden hacer operaciones: suma 5 a la edad (no cambia la propiedad, solo lo que se muestra)
+  <p>El empleado dentro de 5 años tendrá: {{ edad + 5 }}</p>
+
+  · Acceso a posiciones de un array con [ ] (empieza en 0)
+  <p>Los últimos tres sueldos son: {{ sueldos[0] }}, {{ sueldos[1] }} y {{ sueldos[2] }}</p>
+
+  · Llamada a un método de la clase: se muestra lo que devuelve con return
+  <p>En los últimos 3 meses ha ganado: {{ ultimos3Sueldos() }}</p>
+
+  · Otro método: devuelve "Trabajador Activo" o "Trabajador Inactivo" según la propiedad activo
+  <p>{{ esActivo() }}</p>
+
+  · La interpolación también funciona dentro de un atributo: el href toma el valor de "sitio"
+  <p>Puede visitar el sitio ingresando <a href="{{ sitio }}">aquí</a></p>
+</div>
+===== FIN EJERCICIO 4 ===== -->
+
+ <!--===== EJERCICIO 5: *@If y *@For ===== 
+
+<div>
+  <h1>Empleado</h1>
+  <p>Nombre del Empleado:{{nombre}}</p>
+  <p>Edad:{{edad}}</p>
+  @if (edad>=18) {
+  <p>Es mayor de edad.</p>
+  } @else {
+  <p>Es menor de edad.</p>
+  }
+  <h1>Listado de articulos</h1>
+  <table>
+    @for(articulo of articulos; track articulo.codigo) {
+    <tr>
+      <td>{{articulo.codigo}}</td>
+      <td>{{articulo.descripcion}}</td>
+      <td>{{articulo.precio}}</td>
+    </tr>
+    }
+  </table>
+  <h1>Numero aleatorio entre 1 y 3</h1>
+  @switch (generarNumero()) {
+    @case (1) {
+      <p>Uno</p>
+    }
+    @case (2) {
+      <p>Dos</p>
+    }
+    @case (3) {
+      <p>Tres</p>
+    }
+  }
+</div>
+===== FIN EJERCICIO 5 =====--> 
+
+ <!--===== EJERCICIO 5: *@If y *@For ===== 
+
+===== FIN EJERCICIO 5 =====--> 
+
+
+<!--===== EJERCICIO 6: Captura de eventos  ===== 
+
+<div>
+ <p> {{contador}}</p>
+ <button (click) ="incrementar()">Sumar 1 </button>
+ <button (click) ="decrementar()">Restar 1</button>
+</div>
+
+===== FIN EJERCICIO 6 ===== -->
+
+
+<!--===== EJERCICIO 7: Enlace de propiedades  ===== 
+
+<div>
+  <input type="button" (click)="fijarNombre1()" value="Juan">
+  <input type="button" (click)="fijarNombre2()" value="Ana">
+</div>
+
+<input type="text" [value]="nombre">
+
+===== FIN EJERCICIO 7 =====-->
