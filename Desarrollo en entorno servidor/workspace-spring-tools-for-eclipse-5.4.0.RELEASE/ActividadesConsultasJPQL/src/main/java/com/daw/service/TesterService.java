@@ -14,6 +14,7 @@ import com.daw.model.Persona;
 import com.daw.repository.TesterRepository;
 
 import jakarta.transaction.Transactional;
+import jakarta.validation.constraints.NotNull;
 
 @Service
 @Transactional
@@ -96,5 +97,10 @@ public class TesterService {
 	
 	public Persona crearPersonaDTO(CrearPersonaDTO crearPersonaDTO) {
 		return trepositorio.crearPersona(crearPersonaDTO);
+	}
+
+	public void eliminarPersona(Long idPersona) {
+		trepositorio.eliminarPersona(idPersona);
+
 	}
 }

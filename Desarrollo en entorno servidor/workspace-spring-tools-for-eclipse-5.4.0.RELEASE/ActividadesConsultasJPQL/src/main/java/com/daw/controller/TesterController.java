@@ -149,9 +149,9 @@ public class TesterController {
 		return ResponseEntity.ok().body(servicio.crearPersonaDTO(crearPersonaDTO));
 	}
 	@Tag(name = "9. Eliminar una persona por su id")
-	@DeleteMapping("/ciudades/{id}")
-	public ResponseEntity<String> eliminarCiudad(@PathVariable(name = "id") @NotNull Long idCiudad){
-		servicio.eliminarCiudad(idCiudad);
+	@DeleteMapping("/personas/{id}")
+	public ResponseEntity<String> eliminarPersona(@PathVariable(name = "id") @NotNull Long idPersona){
+		servicio.eliminarPersona(idPersona);
 		return ResponseEntity.ok().body("Ciudad eliminada con éxito");
 	}
 		

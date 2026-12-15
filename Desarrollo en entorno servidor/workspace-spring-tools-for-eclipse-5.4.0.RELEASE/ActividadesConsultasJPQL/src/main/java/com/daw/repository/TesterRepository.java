@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.daw.controller.dto.CiudadDTO;
 import com.daw.controller.dto.CrearPersonaDTO;
 import com.daw.model.Ciudad;
+import com.daw.model.Direccion;
 import com.daw.model.Hobby;
 import com.daw.model.Persona;
 
@@ -166,8 +167,31 @@ public class TesterRepository {
 	public Persona crearPersona(CrearPersonaDTO personaDTO) {
 		Persona persona = new Persona();
 		persona.setNombre(personaDTO.getNombre());
+		persona.setApellido1(personaDTO.getApellido1());
+		persona.setApellido2(personaDTO.getApellido2());
+		persona.setFechaNacimiento(personaDTO.getFechaNacimiento()); 
+		persona.setPeso(personaDTO.getPeso()); 
+		persona.setAltura(personaDTO.getAltura()); 
+	
 		em.persist(persona);
+		
+		
+		Direccion direccion = new Direccion();
+		direccion.setDescripcion(personaDTO.getDireccion1());
+		direccion.setDescripcion(personaDTO.getDireccion2());
+		em.persist(direccion);
+		
+		Hobby hobby = new Hobby();
+		hobby.setDescripcion(personaDTO.getIdHobby1());
+		hobby.setDescripcion(personaDTO.getIdHobby2());
+		
+		
 		return persona;
+	}
+
+	public void eliminarPersona(Long idPersona) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }
