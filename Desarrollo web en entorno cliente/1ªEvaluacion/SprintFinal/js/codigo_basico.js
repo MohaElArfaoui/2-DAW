@@ -1,6 +1,3 @@
-// Sprint Review Final - MODO BÁSICO
-// El formulario de registro está en el index.html (descomentado)
-
 document.getElementById("nav-home").addEventListener("click", mostrarHome);
 document.getElementById("nav-registrar").addEventListener("click", mostrarRegistrar);
 document.getElementById("nav-listado").addEventListener("click", mostrarListado);
