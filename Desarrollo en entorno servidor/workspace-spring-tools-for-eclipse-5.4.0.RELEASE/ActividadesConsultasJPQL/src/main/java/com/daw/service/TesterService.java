@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.daw.controller.dto.CiudadDTO;
 import com.daw.controller.dto.CrearPersonaDTO;
+import com.daw.controller.dto.ModificarPersonaDTO;
 import com.daw.model.Ciudad;
 import com.daw.model.Hobby;
 import com.daw.model.Persona;
@@ -102,5 +103,10 @@ public class TesterService {
 	public void eliminarPersona(Long idPersona) {
 		trepositorio.eliminarPersona(idPersona);
 
+	}
+
+	public void modificarPersona(Long idPersona, ModificarPersonaDTO modificarPersonaDTO) {
+		trepositorio.modificarPersona(idPersona, modificarPersonaDTO);
+		
 	}
 }

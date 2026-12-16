@@ -1,5 +1,6 @@
 package com.daw.repository;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -7,9 +8,12 @@ import org.springframework.stereotype.Repository;
 
 import com.daw.controller.dto.CiudadDTO;
 import com.daw.controller.dto.CrearPersonaDTO;
+import com.daw.controller.dto.ModificarPersonaDTO;
 import com.daw.model.Ciudad;
+import com.daw.model.Cuenta;
 import com.daw.model.Direccion;
 import com.daw.model.Hobby;
+import com.daw.model.Operador;
 import com.daw.model.Persona;
 
 import jakarta.persistence.EntityManager;
@@ -171,27 +175,86 @@ public class TesterRepository {
 		persona.setApellido2(personaDTO.getApellido2());
 		persona.setFechaNacimiento(personaDTO.getFechaNacimiento()); 
 		persona.setPeso(personaDTO.getPeso()); 
-		persona.setAltura(personaDTO.getAltura()); 
+		persona.setAltura(personaDTO.getAltura());
+		Ciudad ciudad = findCiudadById(personaDTO.getIdCiudad());
+		persona.setCiudad(ciudad);
 	
 		em.persist(persona);
 		
+		Operador operador= new Operador();
+		operador.setUsuario(personaDTO.getUsuarioOperador());
+		operador.setClave(personaDTO.getClaveOperador());
+		persona.setOperador(operador);
 		
-		Direccion direccion = new Direccion();
-		direccion.setDescripcion(personaDTO.getDireccion1());
-		direccion.setDescripcion(personaDTO.getDireccion2());
-		em.persist(direccion);
+		em.persist(operador);
 		
-		Hobby hobby = new Hobby();
-		hobby.setDescripcion(personaDTO.getIdHobby1());
-		hobby.setDescripcion(personaDTO.getIdHobby2());
+		ArrayList<Direccion> direcciones = new ArrayList<>();
+		Direccion direccion1 = new Direccion();
+		direccion1.setDescripcion(personaDTO.getDireccion1());
+		direccion1.setPersona(persona);
+		em.persist(direccion1);
+		
+		Direccion direccion2= new Direccion();
+		direccion2.setDescripcion(personaDTO.getDireccion2());
+		direccion2.setPersona(persona);
+		em.persist(direccion2);
+		direcciones.add(direccion1);
+		direcciones.add(direccion2);
+		
+		ArrayList<Hobby> hobbies = new ArrayList<>();
+		Hobby hobby1 = findHobbyPorId(personaDTO.getIdHobby1());
+		Hobby hobby2 = findHobbyPorId(personaDTO.getIdHobby2());
+		hobbies.add(hobby1);
+		hobbies.add(hobby2);
+		persona.setHobbies(hobbies);
 		
 		
 		return persona;
 	}
 
-	public void eliminarPersona(Long idPersona) {
-		// TODO Auto-generated method stub
-		
+	private Hobby findHobbyPorId(Long idHobby) {
+		String jpql= "SELECT h FROM Hobby h WHERE h.id= :idHobby";
+		TypedQuery<Hobby> query=em.createQuery(jpql, Hobby.class);
+		query.setParameter("idHobby", idHobby);
+		return query.getSingleResult();
 	}
 
+	public void eliminarPersona(Long idPersona) {
+		String jpql = "SELECT p FROM Persona p WHERE p.id= :idPersona";
+		TypedQuery<Persona> query= em.createQuery(jpql, Persona.class);
+		query.setParameter("idPersona", idPersona);
+		Persona persona= query.getSingleResult();
+		
+		for (Direccion direccion : persona.getDirecciones()) {
+			em.remove(direccion);
+		}
+		for (Cuenta cuenta : persona.getCuentas()) {
+			em.remove(cuenta);
+		}
+		
+		em.remove(persona);
+		Operador operador= persona.getOperador();
+		em.remove(operador);
+	}
+
+
+
+	private Persona findPersonaById(Long idPersona) {
+		String jpql="SELECT p FROM Persona p WHERE p.id= :idPersona";
+		TypedQuery<Persona> query= em.createQuery(jpql, Persona.class);
+		query.setParameter("idPersona", idPersona);	
+		return query.getSingleResult();
+	}
+
+	public void modificarPersona(Long idPersona, ModificarPersonaDTO modificarPersonaDTO) {
+		Persona persona= findPersonaById(idPersona);
+		Ciudad ciudad = findCiudadById(modificarPersonaDTO.getIdCiudad());
+		persona.setNombre(modificarPersonaDTO.getNombre());
+		persona.setFechaNacimiento(modificarPersonaDTO.getFechaNacimiento());
+		persona.getDirecciones().get(1).setDescripcion(modificarPersonaDTO.getDireccion2());
+		persona.getOperador().setClave(modificarPersonaDTO.getClaveOperador());
+		persona.setCiudad(ciudad);
+		
+		em.merge(persona);
+	}
 }

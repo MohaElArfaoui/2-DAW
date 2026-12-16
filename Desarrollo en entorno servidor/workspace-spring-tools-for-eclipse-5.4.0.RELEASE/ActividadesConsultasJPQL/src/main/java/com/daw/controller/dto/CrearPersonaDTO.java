@@ -43,21 +43,53 @@ public class CrearPersonaDTO {
 	@NotNull
 	private Long idHobby2;
 	
+	@NotBlank
+	private String usuarioOperador;
+
+	@NotBlank
+	private String claveOperador;
+	
 
 
-	public CrearPersonaDTO(String nombre, String apellido1, String apellido2, Date fechaNacimiento, Float peso,
-			Double altura, Long idCiudad, String direccion1, String direccion2, Long idHobby1, Long idHobby2) {
-		this.nombre = nombre;
-		this.apellido1 = apellido1;
-		this.apellido2 = apellido2;
-		this.fechaNacimiento = fechaNacimiento;
-		this.peso = peso;
-		this.altura = altura;
-		this.idCiudad = idCiudad;
-		this.direccion1 = direccion1;
-		this.direccion2 = direccion2;
-		this.idHobby1 = idHobby1;
-		this.idHobby2 = idHobby2;
+	public String getUsuarioOperador() {
+		return usuarioOperador;
+	}
+
+	public void setUsuarioOperador(String usuarioOperador) {
+		this.usuarioOperador = usuarioOperador;
+	}
+
+	public String getClaveOperador() {
+		return claveOperador;
+	}
+
+	public void setClaveOperador(String claveOperador) {
+		this.claveOperador = claveOperador;
+	}
+	
+	
+
+
+	public CrearPersonaDTO() {
+	}
+
+	public CrearPersonaDTO(String nombre, String apellido1, String apellido2,
+	        Date fechaNacimiento, Float peso, Double altura, Long idCiudad,
+	        String direccion1, String direccion2, Long idHobby1, Long idHobby2,
+	        String usuarioOperador, String claveOperador) {
+	    this.nombre = nombre;
+	    this.apellido1 = apellido1;
+	    this.apellido2 = apellido2;
+	    this.fechaNacimiento = fechaNacimiento;
+	    this.peso = peso;
+	    this.altura = altura;
+	    this.idCiudad = idCiudad;
+	    this.direccion1 = direccion1;
+	    this.direccion2 = direccion2;
+	    this.idHobby1 = idHobby1;
+	    this.idHobby2 = idHobby2;
+	    this.usuarioOperador = usuarioOperador;
+	    this.claveOperador = claveOperador;
 	}
 
 	public String getNombre() {

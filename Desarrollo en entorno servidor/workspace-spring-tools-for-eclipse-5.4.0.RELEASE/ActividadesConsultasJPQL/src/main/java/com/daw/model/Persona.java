@@ -6,6 +6,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -58,7 +59,7 @@ public class Persona {
 	private char[] expediente;
 	
 	//RELACIONES	
-	@OneToOne(optional = true, fetch = FetchType.LAZY)
+	@OneToOne(optional = true, fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
 	@JoinColumn(name = "OPERADOR", referencedColumnName = "ID", nullable = true)
 	@JsonManagedReference
     private Operador operador;
@@ -68,7 +69,7 @@ public class Persona {
 	@JsonManagedReference
 	private Ciudad ciudad;
 	
-	@OneToMany(mappedBy = "persona", fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "persona", fetch = FetchType.LAZY, cascade = CascadeType.PERSIST)
 	@JsonManagedReference
 	private List<Direccion> direcciones;
 	

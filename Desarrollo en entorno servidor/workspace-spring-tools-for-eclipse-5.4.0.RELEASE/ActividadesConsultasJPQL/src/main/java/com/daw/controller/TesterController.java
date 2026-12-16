@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.daw.controller.dto.CiudadDTO;
 import com.daw.controller.dto.CrearPersonaDTO;
+import com.daw.controller.dto.ModificarPersonaDTO;
 import com.daw.model.Ciudad;
 import com.daw.model.Hobby;
 import com.daw.model.Persona;
@@ -144,7 +145,7 @@ public class TesterController {
 	}
 	
 	@Tag(name = "8. Crear una persona nueva")
-	@PostMapping("/ciudades")
+	@PostMapping("/personas")
 	public ResponseEntity<Persona> crearPersona(@Valid @RequestBody CrearPersonaDTO crearPersonaDTO){
 		return ResponseEntity.ok().body(servicio.crearPersonaDTO(crearPersonaDTO));
 	}
@@ -152,7 +153,13 @@ public class TesterController {
 	@DeleteMapping("/personas/{id}")
 	public ResponseEntity<String> eliminarPersona(@PathVariable(name = "id") @NotNull Long idPersona){
 		servicio.eliminarPersona(idPersona);
-		return ResponseEntity.ok().body("Ciudad eliminada con éxito");
+		return ResponseEntity.ok().body("Persona eliminada con éxito");
+	}
+	@Tag(name = "10. Modificar una persona por su id")
+	@PutMapping("/personas/{id}")
+	public ResponseEntity<String> modificarPersona(@PathVariable(name = "id") @NotNull Long idPersona, @RequestBody @Valid ModificarPersonaDTO modificarPersonaDTO){
+		servicio.modificarPersona(idPersona, modificarPersonaDTO);
+		return ResponseEntity.ok().body("Persona modificada con éxito");
 	}
 		
 }
